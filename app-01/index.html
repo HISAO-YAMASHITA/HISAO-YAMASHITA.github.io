@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>池袋アニメアイデア・ジェネレーター＆ストック</title>
+    <meta
+      name="description"
+      content="池袋を舞台にしたアニメ企画をガチャで生成し、保存・管理できる静的Webアプリ。"
+    />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              neon: {
+                purple: '#b77dff',
+                cyan: '#5eead4',
+                pink: '#ff7bd5',
+                gold: '#f7d97b'
+              }
+            },
+            boxShadow: {
+              neon: '0 0 20px rgba(183, 125, 255, 0.4)',
+              cyan: '0 0 18px rgba(94, 234, 212, 0.35)'
+            }
+          }
+        }
+      };
+    </script>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body class="min-h-screen bg-slate-950 text-slate-100 antialiased">
+    <div class="page-shell">
+      <header class="sticky top-0 z-20 border-b border-slate-800/80 bg-slate-950/80 backdrop-blur-md">
+        <div class="mx-auto flex max-w-7xl items-center justify-between px-4 py-4 sm:px-6 lg:px-8">
+          <div>
+            <p class="text-xs uppercase tracking-[0.3em] text-neon-cyan">Ikebukuro Anime Lab</p>
+            <h1 class="mt-1 text-xl font-black text-white sm:text-2xl">
+              池袋アニメアイデア・ジェネレーター＆ストック
+            </h1>
+          </div>
+          <button
+            id="exportButton"
+            type="button"
+            class="rounded-full border border-neon-purple/60 bg-neon-purple/10 px-4 py-2 text-sm font-semibold text-neon-purple transition hover:bg-neon-purple/20 hover:shadow-neon"
+          >
+            JSON出力
+          </button>
+        </div>
+      </header>
+
+      <main class="mx-auto max-w-7xl space-y-8 px-4 py-8 sm:px-6 lg:px-8">
+        <section class="grid gap-6 lg:grid-cols-2">
+          <article class="glass-panel rounded-3xl p-5 sm:p-6">
+            <div class="mb-5 flex items-center justify-between gap-3">
+              <div>
+                <p class="text-xs uppercase tracking-[0.3em] text-neon-cyan">Generator</p>
+                <h2 class="mt-2 text-2xl font-bold text-white">アイデアをガチャる</h2>
+              </div>
+              <span class="rounded-full border border-neon-cyan/40 bg-neon-cyan/10 px-2 py-1 text-xs font-medium text-neon-cyan">
+                池袋特化
+              </span>
+            </div>
+
+            <div class="mb-5 flex flex-wrap gap-3">
+              <button
+                id="generateButton"
+                type="button"
+                class="inline-flex items-center justify-center rounded-full bg-gradient-to-r from-neon-purple via-fuchsia-500 to-neon-cyan px-5 py-3 text-sm font-bold text-slate-950 shadow-neon transition hover:scale-[1.02]"
+              >
+                池袋アニメを生成
+              </button>
+              <button
+                id="rerollButton"
+                type="button"
+                class="rounded-full border border-slate-600 bg-slate-900/60 px-4 py-3 text-sm font-semibold text-slate-200 transition hover:border-neon-cyan/60 hover:text-neon-cyan"
+              >
+                もう一度
+              </button>
+            </div>
+
+            <div id="resultCard" class="result-card rounded-2xl border border-slate-700 bg-slate-900/80 p-5 shadow-lg">
+              <div class="text-sm text-slate-400">まだ企画が生まれていません。ボタンを押して、池袋の街とアニメのネタを混ぜてみましょう。</div>
+            </div>
+
+            <div class="mt-5 flex flex-wrap gap-3">
+              <button
+                id="saveGeneratedButton"
+                type="button"
+                class="rounded-full border border-neon-gold/60 bg-neon-gold/10 px-4 py-2 text-sm font-semibold text-neon-gold transition hover:bg-neon-gold/20 disabled:cursor-not-allowed disabled:opacity-40"
+                disabled
+              >
+                この案をストック
+              </button>
+            </div>
+          </article>
+
+          <article class="glass-panel rounded-3xl p-5 sm:p-6">
+            <div class="mb-5">
+              <p class="text-xs uppercase tracking-[0.3em] text-neon-pink">Custom</p>
+              <h2 class="mt-2 text-2xl font-bold text-white">自分で企画を作る</h2>
+            </div>
+
+            <form id="customIdeaForm" class="space-y-4">
+              <div>
+                <label for="titleInput" class="mb-2 block text-sm font-medium text-slate-200">タイトル</label>
+                <input
+                  id="titleInput"
+                  name="title"
+                  type="text"
+                  class="w-full rounded-xl border border-slate-700 bg-slate-900/70 px-3 py-2.5 text-sm text-white outline-none transition placeholder:text-slate-500 focus:border-neon-cyan focus:ring-2 focus:ring-neon-cyan/30"
+                  placeholder="例：乙女ロードの夜に眠る魔法少女"
+                  required
+                />
+              </div>
+
+              <div class="grid gap-4 sm:grid-cols-2">
+                <div>
+                  <label for="genreInput" class="mb-2 block text-sm font-medium text-slate-200">ジャンル</label>
+                  <input
+                    id="genreInput"
+                    name="genre"
+                    type="text"
+                    class="w-full rounded-xl border border-slate-700 bg-slate-900/70 px-3 py-2.5 text-sm text-white outline-none transition placeholder:text-slate-500 focus:border-neon-cyan focus:ring-2 focus:ring-neon-cyan/30"
+                    placeholder="例：青春バンド"
+                    required
+                  />
+                </div>
+                <div>
+                  <label for="spotInput" class="mb-2 block text-sm font-medium text-slate-200">舞台スポット</label>
+                  <input
+                    id="spotInput"
+                    name="location"
+                    type="text"
+                    class="w-full rounded-xl border border-slate-700 bg-slate-900/70 px-3 py-2.5 text-sm text-white outline-none transition placeholder:text-slate-500 focus:border-neon-cyan focus:ring-2 focus:ring-neon-cyan/30"
+                    placeholder="例：サンシャイン60"
+                    required
+                  />
+                </div>
+              </div>
+
+              <div>
+                <label for="summaryInput" class="mb-2 block text-sm font-medium text-slate-200">あらすじ</label>
+                <textarea
+                  id="summaryInput"
+                  name="summary"
+                  rows="4"
+                  class="w-full rounded-xl border border-slate-700 bg-slate-900/70 px-3 py-2.5 text-sm text-white outline-none transition placeholder:text-slate-500 focus:border-neon-cyan focus:ring-2 focus:ring-neon-cyan/30"
+                  placeholder="この作品の物語やテーマを描写してください。"
+                  required
+                ></textarea>
+              </div>
+
+              <div>
+                <label for="memoInput" class="mb-2 block text-sm font-medium text-slate-200">メモ</label>
+                <textarea
+                  id="memoInput"
+                  name="memo"
+                  rows="3"
+                  class="w-full rounded-xl border border-slate-700 bg-slate-900/70 px-3 py-2.5 text-sm text-white outline-none transition placeholder:text-slate-500 focus:border-neon-cyan focus:ring-2 focus:ring-neon-cyan/30"
+                  placeholder="演出メモ、登場人物、見どころなど"
+                ></textarea>
+              </div>
+
+              <button
+                type="submit"
+                class="w-full rounded-full bg-gradient-to-r from-neon-pink to-neon-purple px-5 py-3 text-sm font-bold text-white shadow-neon transition hover:brightness-110"
+              >
+                企画をストックする
+              </button>
+            </form>
+          </article>
+        </section>
+
+        <section class="glass-panel rounded-3xl p-5 sm:p-6">
+          <div class="mb-5 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+            <div>
+              <p class="text-xs uppercase tracking-[0.3em] text-neon-gold">Archive</p>
+              <h2 class="mt-2 text-2xl font-bold text-white">保存済みアイデア一覧</h2>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <button
+                type="button"
+                data-filter="all"
+                class="filter-button rounded-full border border-slate-600 bg-slate-900/60 px-3 py-1.5 text-xs font-semibold text-slate-200 transition hover:border-neon-cyan/60"
+              >
+                すべて
+              </button>
+              <button
+                type="button"
+                data-filter="favorite"
+                class="filter-button rounded-full border border-slate-600 bg-slate-900/60 px-3 py-1.5 text-xs font-semibold text-slate-200 transition hover:border-neon-cyan/60"
+              >
+                お気に入り
+              </button>
+            </div>
+          </div>
+
+          <div id="ideaList" class="grid gap-4 md:grid-cols-2 xl:grid-cols-3"></div>
+        </section>
+      </main>
+    </div>
+
+    <div
+      id="toast"
+      class="pointer-events-none fixed bottom-6 right-6 translate-y-4 rounded-full border border-neon-cyan/40 bg-slate-900/90 px-4 py-2 text-sm font-medium text-neon-cyan opacity-0 shadow-cyan transition duration-300"
+      role="status"
+      aria-live="polite"
+    >
+      保存しました
+    </div>
+
+    <script src="./script.js"></script>
+  </body>
+</html>

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="働き方と職場の安心ポイントから職場プレゼンを絞り込みます。">
+    <title>職場プレゼン一覧 | ホワイト職場プレゼン集</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="index.html" aria-label="ホワイト職場プレゼン集 ホーム">
+          <span class="brand-mark">安</span>
+          <span>ホワイト職場プレゼン集</span>
+        </a>
+        <nav class="main-nav" aria-label="メインナビゲーション">
+          <a href="index.html">トップ</a>
+          <a href="list.html" aria-current="page">職場を探す</a>
+          <a class="nav-post" href="submit.html">職場をプレゼンする</a>
+          <a href="rules.html">サイトについて</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="section">
+        <div class="container">
+          <p class="section-label">PRESENTATION LIST</p>
+          <h1 style="font-size: clamp(34px, 5vw, 48px);">職場プレゼン一覧</h1>
+          <p class="lead">働き方や職場の空気感で、読みたいプレゼンを絞り込めます。</p>
+
+          <div class="filter-bar" aria-label="職場プレゼンの絞り込み">
+            <div class="filter-group">
+              <label for="keyword">キーワード</label>
+              <input id="keyword" type="search" placeholder="職種や環境を入力">
+            </div>
+            <div class="filter-group">
+              <label for="work-style">働き方条件</label>
+              <select id="work-style">
+                <option value="">すべて</option>
+                <option value="リモート可">リモート可</option>
+                <option value="在宅勤務">在宅勤務</option>
+                <option value="フレックス">フレックス</option>
+                <option value="時短・短時間勤務">時短・短時間勤務</option>
+              </select>
+            </div>
+            <div class="filter-group">
+              <label for="atmosphere">安心・空気感</label>
+              <select id="atmosphere">
+                <option value="">すべて</option>
+                <option value="相談しやすい">相談しやすい</option>
+                <option value="休みを尊重">休みを尊重</option>
+                <option value="学べる環境">学べる環境</option>
+                <option value="対話がある">対話がある</option>
+              </select>
+            </div>
+            <a class="button small" href="submit.html">職場を投稿</a>
+          </div>
+
+          <p class="result-count" id="result-count" aria-live="polite"></p>
+          <div class="card-grid" id="presentation-list"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <p>ホワイト職場プレゼン集</p>
+        <div class="footer-links">
+          <a href="index.html">トップ</a>
+          <a href="submit.html">投稿する</a>
+          <a href="rules.html">ルール</a>
+        </div>
+      </div>
+    </footer>
+    <script src="script.js"></script>
+  </body>
+</html>

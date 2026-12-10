@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="週末を彩る、極上のひとくち。アニメ・マンガ・こだわりの空間を楽しむWebサイト。"
+    />
+    <title>いけふくろう | 週末を彩る極上のひとくち</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container nav-wrap">
+        <a href="#top" class="brand" aria-label="いけふくろう ホーム">
+          <span class="brand-mark">い</span>
+          <span>いけふくろう</span>
+        </a>
+        <nav class="main-nav" aria-label="メインナビゲーション">
+          <a href="#about">About</a>
+          <a href="#features">Features</a>
+          <a href="#showcase">Showcase</a>
+          <a href="#faq">FAQ</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="hero section-spacing">
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <p class="eyebrow">Quiet Luxury for Weekend Moments</p>
+            <h1>週末を彩る、極上のひとくち。</h1>
+            <p class="lead">
+              一日の終わりに、静かに深呼吸をしながら心地よい時間を過ごせる空間。
+              こだわりの内製技術と独自のデザインで、特別なひとときをお届けします。
+            </p>
+            <div class="hero-actions">
+              <a href="#showcase" class="button primary">詳しく見る</a>
+              <a href="#faq" class="button secondary">よくある質問</a>
+            </div>
+            <ul class="feature-badges" aria-label="特長">
+              <li>こだわり内製</li>
+              <li>静かで落ち着く空間</li>
+              <li>独自デザイン</li>
+            </ul>
+          </div>
+
+          <div class="hero-visual" aria-label="店舗イメージ">
+            <div class="visual-card">
+              <img
+                src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=900&q=80"
+                alt="落ち着いたアニメ風の空間"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="about" class="section-spacing intro">
+        <div class="container narrow">
+          <p class="section-kicker">ABOUT</p>
+          <h2>日常の中に、少しだけ非日常を。</h2>
+          <p>
+            いけふくろうは、アニメやマンガを愛する人たちが集う、静かな発見の場。
+            価値ある一品や、心に残るひとときを、やさしい余白の中で提案します。
+          </p>
+        </div>
+      </section>
+
+      <section id="features" class="section-spacing features">
+        <div class="container">
+          <div class="section-heading">
+            <p class="section-kicker">FEATURES</p>
+            <h2>選ばれる理由</h2>
+          </div>
+          <div class="feature-grid">
+            <article class="feature-item">
+              <span class="feature-number">01</span>
+              <h3>こだわり内製</h3>
+              <p>一つひとつを丁寧に仕立てる、手間を惜しまない姿勢が価値を生みます。</p>
+            </article>
+            <article class="feature-item">
+              <span class="feature-number">02</span>
+              <h3>静かで落ち着く空間</h3>
+              <p>喧騒を離れて、心を休められる余白と落ち着きのある雰囲気を大切にしています。</p>
+            </article>
+            <article class="feature-item">
+              <span class="feature-number">03</span>
+              <h3>独自デザイン</h3>
+              <p>他にはない温もりと格調を感じられる、独自の表現で人の気分を整えます。</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="showcase" class="section-spacing showcase">
+        <div class="container">
+          <div class="section-heading">
+            <p class="section-kicker">SHOWCASE</p>
+            <h2>おすすめコンテンツ</h2>
+          </div>
+          <div id="showcase-list" class="showcase-grid" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <section id="faq" class="section-spacing faq">
+        <div class="container faq-wrap">
+          <div class="section-heading align-left">
+            <p class="section-kicker">FAQ</p>
+            <h2>よくあるご質問</h2>
+          </div>
+          <div id="faq-list" class="faq-list" aria-live="polite"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-wrap">
+        <p>© 2026 いけふくろう</p>
+        <a href="#top">トップへ戻る</a>
+      </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+  </body>
+</html>

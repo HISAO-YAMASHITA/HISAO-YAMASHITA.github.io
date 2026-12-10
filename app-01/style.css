@@ -1,0 +1,134 @@
+/*
+  池袋のネオン感とアニメのポップさを表現するためのカスタムスタイル。
+  Tailwindだけでは補えない視覚的な演出と、アニメーションをまとめて定義している。
+*/
+
+:root {
+  --bg-main: #020817;
+  --bg-panel: rgba(15, 23, 42, 0.78);
+  --border-soft: rgba(148, 163, 184, 0.22);
+  --text-soft: #cbd5e1;
+  --neon-purple: #b77dff;
+  --neon-cyan: #5eead4;
+  --neon-pink: #ff7bd5;
+  --neon-gold: #f7d97b;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background:
+    radial-gradient(circle at top, rgba(183, 125, 255, 0.18), transparent 25%),
+    radial-gradient(circle at bottom right, rgba(94, 234, 212, 0.14), transparent 25%),
+    var(--bg-main);
+  font-family: "Segoe UI", "Hiragino Sans", "Yu Gothic", sans-serif;
+}
+
+.page-shell {
+  min-height: 100vh;
+}
+
+.glass-panel {
+  background: rgba(15, 23, 42, 0.74);
+  border: 1px solid var(--border-soft);
+  box-shadow: 0 18px 38px rgba(15, 23, 42, 0.42);
+  backdrop-filter: blur(12px);
+}
+
+.result-card,
+.idea-card {
+  animation: fadeInUp 0.45s ease-out;
+}
+
+.result-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.result-card::before,
+.idea-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(120deg, rgba(183, 125, 255, 0.08), rgba(94, 234, 212, 0.05), transparent 65%);
+  pointer-events: none;
+}
+
+.idea-card {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(148, 163, 184, 0.16);
+  background: rgba(15, 23, 42, 0.78);
+  border-radius: 1rem;
+  padding: 1rem;
+  box-shadow: 0 14px 28px rgba(15, 23, 42, 0.25);
+}
+
+.favorite-active {
+  border-color: rgba(247, 217, 123, 0.6) !important;
+  box-shadow: 0 0 0 1px rgba(247, 217, 123, 0.3), 0 12px 28px rgba(247, 217, 123, 0.1);
+}
+
+.tag-pill {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 9999px;
+  padding: 0.25rem 0.6rem;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  border: 1px solid rgba(94, 234, 212, 0.4);
+  background: rgba(94, 234, 212, 0.08);
+  color: var(--neon-cyan);
+}
+
+.favorite-button {
+  border: 1px solid rgba(247, 217, 123, 0.5);
+  color: #f8d570;
+  background: rgba(247, 217, 123, 0.08);
+}
+
+.favorite-button.is-favorite {
+  background: rgba(247, 217, 123, 0.18);
+  box-shadow: 0 0 12px rgba(247, 217, 123, 0.25);
+}
+
+.filter-button.is-active {
+  border-color: rgba(94, 234, 212, 0.8) !important;
+  background: rgba(94, 234, 212, 0.12) !important;
+  color: var(--neon-cyan) !important;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(15, 23, 42, 0.7);
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, rgba(183, 125, 255, 0.7), rgba(94, 234, 212, 0.7));
+  border-radius: 9999px;
+  border: 2px solid rgba(15, 23, 42, 0.9);
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (max-width: 640px) {
+  .glass-panel {
+    border-radius: 1.25rem;
+  }
+}

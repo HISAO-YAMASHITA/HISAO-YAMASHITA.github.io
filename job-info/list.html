@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>職場プレゼン・口コミ一覧 | ホワイト職場プレゼン</title>
+  <meta name="description" content="働き方条件や職場の空気感タグで絞り込みながら、承認済みのホワイト職場プレゼンを一覧で探せます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="site-logo">
+        <span class="logo-mark" aria-hidden="true">W</span>
+        <span>ホワイト職場プレゼン</span>
+      </a>
+      <button type="button" id="nav-toggle" class="nav-toggle" aria-expanded="false" aria-controls="site-nav">メニュー</button>
+      <nav id="site-nav" class="site-nav" aria-label="メインナビゲーション">
+        <a href="index.html" class="nav-link">トップ</a>
+        <a href="list.html" class="nav-link is-active">職場プレゼン一覧</a>
+        <a href="rules.html" class="nav-link">サイトについて・ルール</a>
+        <a href="post.html" class="nav-link nav-link-cta">職場をプレゼンする</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-header">
+      <div class="container">
+        <span class="page-label">職場プレゼン・口コミ一覧</span>
+        <h1 class="page-title">条件と空気感から、安心できる職場を探す</h1>
+        <p class="page-lead">
+          職種や働き方の条件、職場の雰囲気を表すタグを組み合わせて、自分が心地よく働けそうな職場のプレゼンを探せます。掲載されている投稿はすべて管理者による事前確認・承認を経たものです。
+        </p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <!-- 絞り込みバー -->
+        <section class="filter-bar" aria-label="条件・タグでの絞り込みバー">
+          <div class="filter-row">
+            <div class="filter-field">
+              <label for="filter-job">職種・業種で絞り込む</label>
+              <select id="filter-job" class="form-control">
+                <option value="">すべての職種・業種</option>
+              </select>
+            </div>
+            <div class="filter-field">
+              <label for="filter-attribute">職場属性・勤務形態</label>
+              <select id="filter-attribute" class="form-control">
+                <option value="">すべての職場属性</option>
+              </select>
+            </div>
+            <div>
+              <button type="button" id="filter-reset" class="btn btn-secondary">条件をリセット</button>
+            </div>
+          </div>
+
+          <div class="filter-tags-section">
+            <div>
+              <span class="filter-tag-group-label">働き方条件タグ（複数選択可）</span>
+              <div id="filter-workstyle-tags" class="filter-chips"></div>
+            </div>
+            <div>
+              <span class="filter-tag-group-label">安心・空気感タグ（複数選択可）</span>
+              <div id="filter-atmosphere-tags" class="filter-chips"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 件数・モード表示 -->
+        <div class="list-status-bar">
+          <p id="result-count" class="result-count">読み込み中…</p>
+          <span id="data-mode-indicator" class="mode-indicator"></span>
+        </div>
+
+        <!-- プレゼンカード一覧 -->
+        <div id="all-reviews-list" class="card-grid" aria-live="polite">
+          <p>職場プレゼンを読み込んでいます…</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-white">
+      <div class="container">
+        <div class="cta-panel">
+          <div class="cta-panel-body">
+            <h2 class="cta-panel-title">あなたの職場の安心エピソードも募集しています</h2>
+            <p class="cta-panel-text">
+              投稿いただいた内容は承認制で確認後に公開されます。個人や企業を特定する情報は含めずに、職場の良い雰囲気を共有してください。
+            </p>
+          </div>
+          <div class="btn-group">
+            <a href="post.html" class="btn btn-primary">職場をプレゼンする</a>
+            <a href="rules.html" class="btn btn-secondary">投稿ルールを見る</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <p class="footer-brand">ホワイト職場プレゼン</p>
+        <p class="footer-note">ハラスメントのない働きやすい職場の声を集める、承認制PR口コミサイト</p>
+      </div>
+      <ul class="footer-links">
+        <li><a href="index.html">トップページ</a></li>
+        <li><a href="list.html">職場プレゼン一覧</a></li>
+        <li><a href="post.html">職場をプレゼンする</a></li>
+        <li><a href="rules.html">サイトについて・投稿ルール</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <script src="js/config.js"></script>
+  <script src="js/mock-data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

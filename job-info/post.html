@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>職場をプレゼン・投稿する | ホワイト職場プレゼン</title>
+  <meta name="description" content="あなたの職場の推しポイントや安心して働ける理由をプレゼン形式で投稿できる専用ページです。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="site-logo">
+        <span class="logo-mark" aria-hidden="true">W</span>
+        <span>ホワイト職場プレゼン</span>
+      </a>
+      <button type="button" id="nav-toggle" class="nav-toggle" aria-expanded="false" aria-controls="site-nav">メニュー</button>
+      <nav id="site-nav" class="site-nav" aria-label="メインナビゲーション">
+        <a href="index.html" class="nav-link">トップ</a>
+        <a href="list.html" class="nav-link">職場プレゼン一覧</a>
+        <a href="rules.html" class="nav-link">サイトについて・ルール</a>
+        <a href="post.html" class="nav-link nav-link-cta is-active">職場をプレゼンする</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-header">
+      <div class="container">
+        <span class="page-label">投稿・プレゼン専用ページ</span>
+        <h1 class="page-title">職場の「働きやすさ」をプレゼンする</h1>
+        <p class="page-lead">
+          今いる職場や過去に働いてよかった職場の推しポイント・安心できる理由をご投稿ください。すべての項目が必須入力です。投稿内容は管理者の確認・承認後に公開されます。
+        </p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container post-layout">
+        <!-- 投稿フォーム -->
+        <div class="post-form-card">
+          <p id="post-mode-notice" class="mode-indicator" style="display: inline-block; margin-bottom: 20px;"></p>
+
+          <div id="form-feedback" class="form-message" role="status" aria-live="polite" hidden></div>
+
+          <form id="post-form" novalidate>
+            <!-- スパム対策用・簡易ハニーポット（通常ユーザーには表示されない） -->
+            <div class="hp-field" aria-hidden="true">
+              <label for="hp-website">Website（入力しないでください）</label>
+              <input type="text" id="hp-website" name="website" tabindex="-1" autocomplete="off">
+            </div>
+
+            <div class="form-group">
+              <label for="field-job" class="form-label">
+                <span>職種・業種</span>
+                <span class="required-badge">必須</span>
+              </label>
+              <select id="field-job" name="jobCategory" class="form-control" required>
+                <option value="">選択してください</option>
+              </select>
+              <p id="error-job" class="field-error" aria-live="polite"></p>
+            </div>
+
+            <div class="form-group">
+              <label for="field-attribute" class="form-label">
+                <span>職場属性・勤務形態</span>
+                <span class="required-badge">必須</span>
+              </label>
+              <select id="field-attribute" name="workAttribute" class="form-control" required>
+                <option value="">選択してください</option>
+              </select>
+              <p id="error-attribute" class="field-error" aria-live="polite"></p>
+            </div>
+
+            <div class="form-group">
+              <label for="field-catchcopy" class="form-label">
+                <span>ひとことキャッチコピー</span>
+                <span class="required-badge">必須</span>
+              </label>
+              <p class="form-hint">職場の良さがひと目で伝わる見出しを書いてください（5〜50文字）。</p>
+              <input
+                type="text"
+                id="field-catchcopy"
+                name="catchcopy"
+                class="form-control"
+                maxlength="50"
+                placeholder="例：「まず相談してくれてありがとう」が合言葉のチーム"
+                required
+              >
+              <div id="catchcopy-count" class="char-counter">0 / 50文字</div>
+              <p id="error-catchcopy" class="field-error" aria-live="polite"></p>
+            </div>
+
+            <div class="form-group">
+              <span class="form-label">
+                <span>働き方・安心ポイントタグ（複数選択）</span>
+                <span class="required-badge">必須</span>
+              </span>
+              <p class="form-hint">当てはまるものを1つ以上お選びください。</p>
+
+              <p class="tag-fieldset-title">働き方条件</p>
+              <div id="field-workstyle-tags" class="checkbox-grid"></div>
+
+              <p class="tag-fieldset-title">安心・空気感</p>
+              <div id="field-atmosphere-tags" class="checkbox-grid"></div>
+
+              <p id="error-tags" class="field-error" aria-live="polite"></p>
+            </div>
+
+            <div class="form-group">
+              <label for="field-episode" class="form-label">
+                <span>推しポイント・具体エピソード</span>
+                <span class="required-badge">必須</span>
+              </label>
+              <p class="form-hint">
+                日常のやり取りやフォロー体制など、安心できると感じた具体的なエピソードをご記入ください（40〜800文字）。社名・個人名・部署名など特定につながる情報は書かないでください。
+              </p>
+              <textarea
+                id="field-episode"
+                name="episode"
+                class="form-control"
+                maxlength="800"
+                placeholder="例：月次作業でミスが見つかったときも、個人を責めるのではなく仕組みを改善しようとチームで話し合える雰囲気があります…"
+                required
+              ></textarea>
+              <div id="episode-count" class="char-counter">0 / 800文字</div>
+              <p id="error-episode" class="field-error" aria-live="polite"></p>
+            </div>
+
+            <div class="form-group">
+              <label for="field-nickname" class="form-label">
+                <span>投稿者ニックネーム</span>
+                <span class="required-badge">必須</span>
+              </label>
+              <p class="form-hint">本名や所属が特定されないニックネームをご入力ください（2〜20文字）。</p>
+              <input
+                type="text"
+                id="field-nickname"
+                name="nickname"
+                class="form-control"
+                maxlength="20"
+                placeholder="例：経理3年目・佐藤"
+                required
+              >
+              <div id="nickname-count" class="char-counter">0 / 20文字</div>
+              <p id="error-nickname" class="field-error" aria-live="polite"></p>
+            </div>
+
+            <div class="form-group">
+              <div class="agreement-box">
+                <label class="agreement-label">
+                  <input type="checkbox" id="field-agreement" name="agreement" required>
+                  <span>
+                    <a href="rules.html" target="_blank" rel="noopener">サイトについて・投稿ルール</a>を確認し、企業・個人の特定情報や誹謗中傷を含まないことに同意します。
+                  </span>
+                </label>
+              </div>
+              <p id="error-agreement" class="field-error" aria-live="polite"></p>
+            </div>
+
+            <button type="submit" id="submit-btn" class="btn btn-primary" style="width: 100%;">
+              この内容でプレゼンを投稿する
+            </button>
+          </form>
+        </div>
+
+        <!-- 投稿前の確認ポイント（サイドバー） -->
+        <aside class="post-guide-aside" aria-label="投稿前の確認ポイント">
+          <h2 class="post-guide-title">投稿前の確認ポイント</h2>
+          <ol class="post-guide-list">
+            <li><strong>個人・会社が特定されないか</strong><br>会社名・店舗名・実名・特徴的な固有名詞は書かないでください。</li>
+            <li><strong>誠実な実体験に基づいているか</strong><br>過度な誇張や、他社・他人を貶める表現は避けてください。</li>
+            <li><strong>公開は承認制です</strong><br>送信直後は「未承認（pending）」として保存され、管理者が確認・承認（approved）した後に公開されます。</li>
+          </ol>
+          <a href="rules.html" class="btn btn-secondary" style="width: 100%;">投稿ルールを詳しく読む</a>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <p class="footer-brand">ホワイト職場プレゼン</p>
+        <p class="footer-note">ハラスメントのない働きやすい職場の声を集める、承認制PR口コミサイト</p>
+      </div>
+      <ul class="footer-links">
+        <li><a href="index.html">トップページ</a></li>
+        <li><a href="list.html">職場プレゼン一覧</a></li>
+        <li><a href="post.html">職場をプレゼンする</a></li>
+        <li><a href="rules.html">サイトについて・投稿ルール</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <script src="js/config.js"></script>
+  <script src="js/mock-data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="職場の推しポイントをプレゼンとして投稿します。">
+    <title>職場をプレゼンする | ホワイト職場プレゼン集</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="index.html" aria-label="ホワイト職場プレゼン集 ホーム">
+          <span class="brand-mark">安</span>
+          <span>ホワイト職場プレゼン集</span>
+        </a>
+        <nav class="main-nav" aria-label="メインナビゲーション">
+          <a href="index.html">トップ</a>
+          <a href="list.html">職場を探す</a>
+          <a class="nav-post" href="submit.html" aria-current="page">職場をプレゼンする</a>
+          <a href="rules.html">サイトについて</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="section">
+        <div class="container">
+          <p class="section-label">PRESENT YOUR WORKPLACE</p>
+          <h1 style="font-size: clamp(34px, 5vw, 48px);">職場の推しポイントを教えてください</h1>
+          <p class="lead">良いところは、具体的なエピソードとともに誠実に伝えてください。</p>
+
+          <div class="form-layout">
+            <form class="form-card" id="presentation-form" novalidate>
+              <div class="field">
+                <label for="occupation">職種・業種（職場属性） <span class="required">必須</span></label>
+                <input id="occupation" name="occupation" type="text" maxlength="30" required placeholder="例：IT・エンジニア、地域・行政系">
+              </div>
+
+              <div class="field">
+                <label for="catchphrase">ひとことキャッチコピー <span class="required">必須</span></label>
+                <input id="catchphrase" name="catchphrase" type="text" maxlength="50" required placeholder="50文字以内で職場の推しをひとこと">
+              </div>
+
+              <div class="field">
+                <label>働き方・安心ポイントタグ <span class="required">必須・複数選択可</span></label>
+                <div class="check-grid">
+                  <label class="check-option"><input type="checkbox" name="workTags" value="リモート可">リモート可</label>
+                  <label class="check-option"><input type="checkbox" name="workTags" value="フレックス">フレックス</label>
+                  <label class="check-option"><input type="checkbox" name="workTags" value="時短・短時間勤務">時短・短時間勤務</label>
+                  <label class="check-option"><input type="checkbox" name="workTags" value="相談しやすい">相談しやすい</label>
+                  <label class="check-option"><input type="checkbox" name="workTags" value="休みを尊重">休みを尊重</label>
+                  <label class="check-option"><input type="checkbox" name="workTags" value="学べる環境">学べる環境</label>
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="episode">推しポイント・具体エピソード <span class="required">必須</span></label>
+                <textarea id="episode" name="episode" maxlength="1200" required placeholder="どんな工夫があり、それがどのように安心につながったかを書いてください。"></textarea>
+              </div>
+
+              <div class="field">
+                <label for="nickname">投稿者ニックネーム <span class="required">必須</span></label>
+                <input id="nickname" name="nickname" type="text" maxlength="30" required placeholder="例：まり / 20代">
+              </div>
+
+              <label class="consent">
+                <input type="checkbox" name="consent" required>
+                <span>投稿ルールを確認し、個人特定や中傷を避けることに同意します。 <span class="required">必須</span></span>
+              </label>
+
+              <div class="honeypot" aria-hidden="true">
+                <label for="website">ウェブサイト</label>
+                <input id="website" name="website" type="text" tabindex="-1" autocomplete="off">
+              </div>
+
+              <div class="hero-actions" style="margin-top: 20px;">
+                <button class="button accent" type="submit">投稿内容を送信</button>
+                <a class="button" href="rules.html">投稿ルールを見る</a>
+              </div>
+              <p class="form-status" id="form-status" aria-live="polite"></p>
+            </form>
+
+            <aside class="guide-card">
+              <h2>投稿前の確認</h2>
+              <ol>
+                <li>職場名や部署名など、特定につながる情報は入れない。</li>
+                <li>個人や上司・同僱者を批判しない。</li>
+                <li>事実と感想を分けて、具体的に伝える。</li>
+                <li>承認後に一覧へ掲載されることを理解する。</li>
+              </ol>
+            </aside>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <p>ホワイト職場プレゼン集</p>
+        <div class="footer-links">
+          <a href="index.html">トップ</a>
+          <a href="list.html">職場を探す</a>
+          <a href="rules.html">ルール</a>
+        </div>
+      </div>
+    </footer>
+    <script src="script.js"></script>
+  </body>
+</html>

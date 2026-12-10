@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 480" role="img" aria-labelledby="title description">
+  <title id="title">かまたん</title>
+  <desc id="description">鎌ケ谷の梨をイメージした、葉っぱと笑顔が特徴のマスコットイラスト</desc>
+  <defs>
+    <linearGradient id="pear" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0" stop-color="#b5d77c"/>
+      <stop offset="1" stop-color="#729b4c"/>
+    </linearGradient>
+    <linearGradient id="leaf" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0" stop-color="#89b85b"/>
+      <stop offset="1" stop-color="#476d3b"/>
+    </linearGradient>
+  </defs>
+  <ellipse cx="212" cy="444" rx="125" ry="19" fill="#476d3b" opacity=".14"/>
+  <path d="M211 83c-12-47 20-67 70-67 2 38-20 66-70 67Z" fill="url(#leaf)"/>
+  <path d="M216 79c15-25 34-40 58-53" fill="none" stroke="#e8f0d7" stroke-linecap="round" stroke-width="5"/>
+  <path d="M202 81c-21-46-67-40-91-12 25 35 58 47 91 12Z" fill="#8db65d"/>
+  <path d="M195 81c-23-9-43-13-67-13" fill="none" stroke="#dcebc7" stroke-linecap="round" stroke-width="4"/>
+  <path d="M206 66c-6-32 6-53 19-64 16 21 16 43 2 66Z" fill="#f1ae45"/>
+  <path d="M207 74c10-20 16-39 17-62" fill="none" stroke="#ffe0a0" stroke-linecap="round" stroke-width="4"/>
+  <path d="M209 92c-53 0-99 31-111 91-8 39-2 86-25 126-26 46-19 104 22 129 29 18 73 18 117 18s88 0 117-18c41-25 48-83 22-129-23-40-17-87-25-126-12-60-58-91-117-91Z" fill="url(#pear)" stroke="#52783e" stroke-linejoin="round" stroke-width="7"/>
+  <path d="M118 244c-20-20-45-21-59-5 5 26 27 43 58 40" fill="#f1ae45" stroke="#52783e" stroke-linejoin="round" stroke-width="6"/>
+  <path d="M300 244c20-20 45-21 59-5-5 26-27 43-58 40" fill="#f1ae45" stroke="#52783e" stroke-linejoin="round" stroke-width="6"/>
+  <path d="M133 306c-16-12-34-9-43 4 9 16 25 20 42 13" fill="#ed8a70" opacity=".9"/>
+  <path d="M286 306c16-12 34-9 43 4-9 16-25 20-42 13" fill="#ed8a70" opacity=".9"/>
+  <ellipse cx="167" cy="278" rx="9" ry="13" fill="#354a35"/>
+  <ellipse cx="253" cy="278" rx="9" ry="13" fill="#354a35"/>
+  <path d="M185 303c9 12 23 12 32 0" fill="none" stroke="#354a35" stroke-linecap="round" stroke-width="5"/>
+  <path d="M149 365c31 14 92 14 123 0" fill="none" stroke="#eaf0de" stroke-linecap="round" stroke-width="6" opacity=".7"/>
+  <path d="M166 414c-11 13-27 21-45 21-14 0-23-5-28-14 9-17 26-28 48-29" fill="#729b4c" stroke="#52783e" stroke-linejoin="round" stroke-width="6"/>
+  <path d="M258 392c22 1 39 12 48 29-5 9-14 14-28 14-18 0-34-8-45-21" fill="#729b4c" stroke="#52783e" stroke-linejoin="round" stroke-width="6"/>
+  <path d="M207 123c-14 10-28 13-44 12" fill="none" stroke="#d8e9be" stroke-linecap="round" stroke-width="5" opacity=".8"/>
+  <circle cx="142" cy="199" r="6" fill="#eaf0de" opacity=".75"/>
+  <circle cx="276" cy="178" r="4" fill="#eaf0de" opacity=".75"/>
+</svg>
